@@ -1,0 +1,53 @@
+
+<div class="notification-container">
+
+  <!-- Icône cloche -->
+  <button class="notification-btn" (click)="ouvrirNotifications()">
+    <i class="fa-regular fa-bell"></i>
+
+    <span class="notification-badge" *ngIf="nombreNonLues > 0">
+      {{ nombreNonLues }}
+    </span>
+  </button>
+
+  <!-- Liste des notifications -->
+  <div class="notification-panel" *ngIf="afficherNotifications">
+
+    <div class="panel-header">
+      <div>
+        <h3>Notifications</h3>
+        <p>Vos dernières activités</p>
+      </div>
+
+      <button class="close-btn" (click)="ouvrirNotifications()">
+        &times;
+      </button>
+      
+    </div>
+
+    <div class="notification-list">
+<div
+  *ngFor="let notification of notifications"
+  class="notification-item"
+  (click)="ouvrirNotification(notification)">
+
+  <p>{{ notification.contenu }}</p>
+
+  <small>
+    {{ notification.dateCreation | date:'dd/MM/yyyy HH:mm' }}
+  </small>
+
+</div>
+ 
+
+</div>
+
+
+      <div class="empty-notification" *ngIf="notifications.length === 0">
+        <i class="fa-regular fa-bell-slash"></i>
+        <p>Aucune notification pour le moment.</p>
+      </div>
+
+    </div>
+
+  </div>

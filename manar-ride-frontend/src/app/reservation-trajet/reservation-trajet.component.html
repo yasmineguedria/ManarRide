@@ -1,0 +1,189 @@
+
+<div class="page-reservation">
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <a routerLink="/accueil" class="logo">ManarRide</a>
+
+    <div class="menu">
+      <a routerLink="/accueil">Accueil</a>
+      <a routerLink="/rechercher-trajet">Rechercher un trajet</a>
+    </div>
+  </nav>
+
+  <main class="contenu">
+
+    <button class="btn-retour" (click)="retourRecherche()">
+      ← Retour aux covoiturages
+    </button>
+
+    <h1>Réserver votre covoiturage</h1>
+    <p class="description">
+      Consultez les détails du trajet et envoyez votre demande.
+    </p>
+
+    <p *ngIf="chargement">Chargement du trajet...</p>
+
+    <p class="erreur" *ngIf="erreur">{{ erreur }}</p>
+
+    <p class="succes" *ngIf="message">{{ message }}</p>
+
+    <!-- DÉTAILS DU TRAJET -->
+    <section class="carte-trajet" *ngIf="trajet">
+
+      <div class="entete">
+        <span class="badge">Covoiturage</span>
+        <strong>{{ trajet.prix }} DT / place</strong>
+      </div>
+
+      <h2>
+        {{ trajet.villeDepart }}
+        →
+        {{ trajet.destination }}
+      </h2>
+
+      <div class="details">
+        <p><strong>Adresse de départ :</strong>
+          {{ trajet.adresseDepart }}</p>
+
+        <p><strong>Date :</strong>
+          {{ trajet.dateTrajet }}</p>
+
+        <p><strong>Heure :</strong>
+          {{ trajet.heureDepart }}</p>
+
+        <p><strong>Places disponibles :</strong>
+          {{ trajet.placesDisponibles }}</p>
+
+        <p><strong>Statut :</strong>
+          {{ trajet.statut }}</p>
+      </div>
+
+      <!-- FORMULAIRE DE RÉSERVATION -->
+      <div
+        class="form-reservation"
+        *ngIf="!reservation">
+
+        <h3>Choisir vos places</h3>
+
+        <label for="nombrePlaces">Nombre de places</label>
+
+        <input
+          id="nombrePlaces"
+          type="number"
+          min="1"
+          [max]="trajet.placesDisponibles"
+          [(ngModel)]="nombrePlaces">
+
+        <p class="montant">
+          Montant estimé :
+          <strong>{{ montantTotal | number:'1.2-2' }} DT</strong>
+        </p>
+
+        <button
+          class="btn-principal"
+          (click)="reserver()"
+          [disabled]="trajet.statut !== 'OUVERT' ||
+                      trajet.placesDisponibles <= 0">
+          Envoyer ma demande
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- SUIVI DE LA RÉSERVATION -->
+    <section class="carte-reservation" *ngIf="reservation">
+
+      <h2>Votre réservation</h2>
+
+      <p>
+        Nombre de places :
+        <strong>{{ reservation.nombrePlaces }}</strong>
+      </p>
+
+      <p>
+        Statut :
+        <strong>{{ reservation.statut }}</strong>
+      </p>
+
+      <!-- EN ATTENTE -->
+      <div *ngIf="reservation.statut === 'EN_ATTENTE'">
+        <p class="attente">
+          Votre demande est en attente de validation du covoitureur.
+        </p>
+
+        <button
+          class="btn-principal"
+          (click)="actualiserReservation()">
+          Actualiser le statut
+        </button>
+      </div>
+
+      <!-- REFUSÉE -->
+      <div *ngIf="reservation.statut === 'REFUSEE'">
+        <p class="erreur">
+          Désolé, votre demande a été refusée par le covoitureur.
+        </p>
+      </div>
+
+      <!-- ACCEPTÉE -->
+      <div *ngIf="reservation.statut === 'ACCEPTEE'">
+
+        <p class="succes">
+          Votre réservation est acceptée !
+        </p>
+
+        <p>
+          Montant à payer :
+          <strong>
+            {{ (trajet?.prix * reservation.nombrePlaces) | number:'1.2-2' }} DT
+          </strong>
+        </p>
+
+        <button class="btn-principal" (click)="payer()">
+          Effectuer le paiement
+        </button>
+
+        <p class="information-paiement">
+          Paiement simulé pour la démonstration de votre projet.
+        </p>
+
+      </div>
+
+    </section>
+
+   <section class="carte-contact" *ngIf="contact">
+
+  <h2>Informations du covoitureur</h2>
+
+  <p class="succes">
+    Votre réservation est acceptée ! Vous pouvez contacter votre covoitureur.
+  </p>
+
+  <div class="contact-details">
+    <p>
+      <strong>Nom :</strong>
+      {{ contact.nom }} {{ contact.prenom }}
+    </p>
+
+    <p>
+      <strong>Téléphone :</strong>
+      {{ contact.telephone }}
+    </p>
+
+    <p>
+      <strong>Email :</strong>
+      {{ contact.email }}
+    </p>
+  </div>
+
+</section>
+
+  </main>
+
+  <footer>
+    © 2026 ManarRide - Partageons la route !
+  </footer>
+
+</div>

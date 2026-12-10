@@ -1,0 +1,159 @@
+
+<div class="container">
+
+  <div class="header">
+    <div>
+      <h1>Gestion des étudiants</h1>
+      <p>Consulter, modifier et gérer les comptes étudiants.</p>
+    </div>
+
+    <button class="refresh" (click)="chargerEtudiants()">
+      Actualiser
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div class="success" *ngIf="message">
+    {{ message }}
+  </div>
+
+  <div class="error" *ngIf="erreur">
+    {{ erreur }}
+  </div>
+
+  <!-- Formulaire de modification -->
+  <div class="edit-form" *ngIf="etudiantSelectionne">
+
+    <h2>Modifier les informations de l'étudiant</h2>
+
+    <div class="form-grid">
+
+      <div>
+        <label>Nom</label>
+        <input
+          type="text"
+          [(ngModel)]="etudiantSelectionne.nom">
+      </div>
+
+      <div>
+        <label>Prénom</label>
+        <input
+          type="text"
+          [(ngModel)]="etudiantSelectionne.prenom">
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input
+          type="email"
+          [(ngModel)]="etudiantSelectionne.email">
+      </div>
+
+      <div>
+        <label>Téléphone</label>
+        <input
+          type="text"
+          [(ngModel)]="etudiantSelectionne.telephone">
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="save"
+              (click)="enregistrerModification()">
+        Enregistrer
+      </button>
+
+      <button class="cancel"
+              (click)="annulerModification()">
+        Annuler
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Liste des étudiants -->
+  <div class="table-container">
+
+    <h2>Liste des étudiants</h2>
+
+    <p *ngIf="chargement">Chargement...</p>
+
+    <table *ngIf="!chargement">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let e of etudiants">
+
+          <td>{{ e.idEtudiant }}</td>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.prenom }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.telephone }}</td>
+
+          <td>
+            <span class="status"
+              [ngClass]="{
+                'pending': e.statutValidation === 'EN_ATTENTE',
+                'accepted': e.statutValidation === 'ACCEPTE',
+                'rejected': e.statutValidation === 'REFUSE'
+              }">
+              {{ e.statutValidation }}
+            </span>
+          </td>
+
+          <td>
+            <div class="actions">
+
+              <button class="edit"
+                (click)="modifier(e)">
+                Modifier
+              </button>
+
+              <button
+                *ngIf="e.statutValidation === 'EN_ATTENTE'"
+                class="accept"
+                (click)="traiterInscription(e.idEtudiant, true)">
+                Accepter
+              </button>
+
+              <button
+                *ngIf="e.statutValidation === 'EN_ATTENTE'"
+                class="reject"
+                (click)="traiterInscription(e.idEtudiant, false)">
+                Refuser
+              </button>
+
+              <button class="delete"
+                (click)="supprimer(e.idEtudiant)">
+                Supprimer
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="etudiants.length === 0">
+          <td colspan="7">Aucun étudiant trouvé.</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

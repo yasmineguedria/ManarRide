@@ -1,0 +1,183 @@
+
+<div class="page-reservations">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">ManarRide</div>
+    <a routerLink="/accueil">← Retour à l'accueil</a>
+  </header>
+
+  <section class="contenu">
+
+    <!-- TITRE -->
+    <div class="titre-section">
+      <p>ESPACE ÉTUDIANT</p>
+      <h1>Mes réservations</h1>
+      <span>Retrouvez toutes vos demandes de réservation.</span>
+    </div>
+
+    <!-- CHARGEMENT -->
+    <div *ngIf="chargement" class="message">
+      Chargement des réservations...
+    </div>
+
+    <!-- MESSAGE ERREUR -->
+    <div *ngIf="message" class="message erreur">
+      {{ message }}
+    </div>
+
+    <!-- AUCUNE RESERVATION -->
+    <div *ngIf="!chargement && !message && reservations.length === 0"
+         class="vide">
+
+      <div class="icone-vide">☷</div>
+
+      <h2>Aucune réservation</h2>
+
+      <p>
+        Vous n'avez pas encore effectué de réservation.
+        Découvrez les trajets disponibles !
+      </p>
+
+      <a routerLink="/rechercher-trajet" class="btn-principal">
+        Rechercher un trajet
+      </a>
+
+    </div>
+
+    <!-- LISTE DES RESERVATIONS -->
+   
+<div class="liste-reservations"
+     *ngIf="!chargement && !message && reservations.length > 0">
+
+  <div class="reservation"
+       *ngFor="let reservation of reservations">
+
+    <!-- EN-TETE -->
+    <div class="reservation-haut">
+      <div>
+        <span class="reservation-label">MANERRIDE · RÉSERVATION</span>
+        <h3>Réservation #{{ reservation.idReservation }}</h3>
+      </div>
+
+      <span class="statut"
+            [ngClass]="reservation.statut?.toLowerCase()">
+        {{ reservation.statut }}
+      </span>
+    </div>
+
+    <!-- TRAJET -->
+    <div class="trajet">
+
+      <div class="trajet-lieux">
+        <div class="lieu">
+          <span class="point depart"></span>
+          <div>
+            <small>VILLE DE DÉPART</small>
+            <strong>
+              {{ reservation.trajet?.villeDepart || reservation.trajet?.lieuDepart }}
+            </strong>
+          </div>
+        </div>
+
+        <div class="ligne-trajet"></div>
+
+        <div class="lieu">
+          <span class="point arrivee"></span>
+          <div>
+            <small>DESTINATION</small>
+            <strong>{{ reservation.trajet?.destination }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-trajet">
+        <div>
+          <small>DATE DU TRAJET</small>
+          <strong>
+            {{ reservation.trajet?.dateTrajet | date:'dd/MM/yyyy' }}
+          </strong>
+        </div>
+
+        <div>
+          <small>PLACES</small>
+          <strong>{{ reservation.nombrePlaces }}</strong>
+        </div>
+
+        <div>
+          <small>RÉSERVÉ LE</small>
+          <strong>
+            {{ reservation.dateReservation | date:'dd/MM/yyyy' }}
+          </strong>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EVALUATION -->
+    <div class="evaluation-zone"
+         *ngIf="reservation.statut === 'ACCEPTEE'">
+
+      <div *ngIf="evaluationsEnvoyees.includes(reservation.idReservation)"
+           class="evaluation-success">
+        <span>★</span>
+        Merci ! Votre avis a bien été enregistré.
+      </div>
+
+      <div *ngIf="!evaluationsEnvoyees.includes(reservation.idReservation)"
+           class="evaluation-content">
+
+        <div class="evaluation-titre">
+          <div>
+            <h4>Votre expérience compte</h4>
+            <p>Comment s'est passé votre covoiturage ?</p>
+          </div>
+          <span class="grande-etoile">★</span>
+        </div>
+
+        <div class="evaluation-form">
+
+          <div class="note-container">
+            <span class="note-label">Votre note</span>
+
+            <div class="stars">
+              <span
+                *ngFor="let star of [1,2,3,4,5]"
+                (click)="selectionnerNote(reservation.idReservation, star)"
+                [class.active]="star <= (notes[reservation.idReservation] || 0)">
+                ★
+              </span>
+            </div>
+
+            <small>
+              {{ notes[reservation.idReservation] || 0 }} / 5
+            </small>
+          </div>
+
+          <div class="commentaire-container">
+            <label [for]="'commentaire-' + reservation.idReservation">
+              Votre commentaire
+            </label>
+
+            <textarea
+              [id]="'commentaire-' + reservation.idReservation"
+              [(ngModel)]="commentaires[reservation.idReservation]"
+              placeholder="Écrivez votre avis..."
+              rows="3">
+            </textarea>
+          </div>
+
+          <button
+            class="btn-evaluer"
+            (click)="envoyerEvaluation(reservation.idReservation)"
+            [disabled]="!notes[reservation.idReservation] ||
+                        !commentaires[reservation.idReservation]?.trim()">
+            Envoyer mon avis <span>→</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,91 @@
+<div class="container">
+
+  <!-- Panneau visuel : illustration covoiturage (voir login.component.css pour ajouter une vraie photo) -->
+  <aside class="visuel" aria-hidden="true">
+    <div class="visuel-texte">
+      <p class="accroche">Voyagez ensemble jusqu'au campus.</p>
+      <p class="sous-accroche">Le covoiturage des étudiants de l'Université de Tunis El Manar.</p>
+    </div>
+
+    <svg class="illustration" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <!-- soleil / phare (Manar = phare) -->
+      <circle cx="470" cy="110" r="70" fill="#F1E2B8" opacity=".25"/>
+      <circle cx="470" cy="110" r="44" fill="#D9B96E"/>
+      <!-- collines -->
+      <path d="M0 250 Q120 170 260 235 T600 215 V320 H0Z" fill="#F6EFE4" opacity=".22"/>
+      <path d="M0 270 Q160 215 320 262 T600 250 V320 H0Z" fill="#F6EFE4" opacity=".35"/>
+      <!-- route -->
+      <rect y="272" width="600" height="48" fill="#4A1A18"/>
+      <rect y="268" width="600" height="5" fill="#D9B96E"/>
+      <path d="M0 297 H600" stroke="#F1E2B8" stroke-width="4" stroke-dasharray="34 26"/>
+
+      <!-- voiture avec trois étudiants -->
+      <g class="voiture">
+        <ellipse cx="300" cy="274" rx="140" ry="7" fill="#000" opacity=".25"/>
+        <!-- carrosserie crème -->
+        <path d="M165 252 V222 Q165 205 185 203 L222 198 L250 160 Q254 154 262 154 H352 Q360 154 365 160 L395 198 L425 205 Q440 208 440 224 V252 Z" fill="#FBF6EC"/>
+        <!-- bas de caisse doré + liseré rouge -->
+        <path d="M165 236 H440 V252 H165Z" fill="#D9B96E"/>
+        <rect x="165" y="228" width="275" height="4" fill="#B3261E"/>
+        <!-- vitres bordeaux foncé -->
+        <path d="M236 196 L258 166 H300 V196Z" fill="#5A1414"/>
+        <path d="M308 196 V166 H352 L378 196Z" fill="#5A1414"/>
+        <!-- passagers -->
+        <circle cx="272" cy="183" r="9" fill="#F1E2B8"/>
+        <circle cx="330" cy="183" r="9" fill="#D9B96E"/>
+        <circle cx="362" cy="186" r="8" fill="#FBF6EC"/>
+        <!-- phares -->
+        <rect x="428" y="214" width="14" height="9" rx="3" fill="#D9B96E"/>
+        <rect x="163" y="214" width="10" height="9" rx="3" fill="#B3261E"/>
+        <!-- roues -->
+        <circle cx="228" cy="254" r="24" fill="#3A1010"/>
+        <circle cx="228" cy="254" r="10" fill="#F1E2B8"/>
+        <circle cx="378" cy="254" r="24" fill="#3A1010"/>
+        <circle cx="378" cy="254" r="10" fill="#F1E2B8"/>
+      </g>
+    </svg>
+  </aside>
+
+  <main class="zone-formulaire">
+    <div class="formulaire">
+
+      <img class="logo" src="https://idaraty.s3.us-west-000.backblazeb2.com/logos/universite-de-tunis-el-manar.png" alt="Université de Tunis El Manar">
+
+      <h1>ManarRide</h1>
+      <h2>Bienvenue !</h2>
+      <p class="intro">Connectez-vous à votre compte étudiant.</p>
+
+      <form (ngSubmit)="connexion()">
+
+        <label for="email">Email</label>
+        <input id="email"
+               type="email"
+               name="email"
+               [(ngModel)]="email"
+               placeholder="Votre email"
+               autocomplete=""
+               required>
+
+        <label for="motDePasse">Mot de passe</label>
+        <input id="motDePasse"
+               type="password"
+               name="motDePasse"
+               [(ngModel)]="motDePasse"
+               placeholder="Votre mot de passe"
+               autocomplete="current-password"
+               required>
+
+        <p class="erreur" role="alert">{{ message }}</p>
+
+        <button type="submit">Se connecter</button>
+
+      </form>
+
+      <p class="inscription">Pas encore de compte ?
+        <a routerLink="/inscription">S'inscrire</a>
+      </p>
+
+    </div>
+  </main>
+
+</div>

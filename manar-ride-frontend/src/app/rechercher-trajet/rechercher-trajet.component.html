@@ -1,0 +1,339 @@
+
+<div class="page">
+
+  <!-- ================ NAVIGATION ================ -->
+  <nav class="navbar">
+    <a routerLink="/accueil" class="logo">ManarRide</a>
+
+    <div class="menu">
+      <a routerLink="/accueil">Accueil</a>
+      <a routerLink="/rechercher-trajet" class="active">
+        Rechercher un trajet
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ================ TITRE ================ -->
+  <section class="titre">
+    <h1>Trouvez votre prochain trajet</h1>
+    <p>
+      Voyagez ensemble, partagez les frais et profitez du covoiturage.
+    </p>
+  </section>
+
+
+  <!-- ================================================= -->
+  <!--       SECTION 1 : BARRE DE RECHERCHE              -->
+  <!-- ================================================= -->
+
+  <section class="recherche">
+
+    <div class="recherche-entete">
+      <div>
+        <span class="sous-titre">VOTRE PROCHAIN VOYAGE</span>
+        <h2>Rechercher un covoiturage</h2>
+      </div>
+    </div>
+
+    <div class="formulaire">
+
+      <!-- Départ -->
+      <div class="champ">
+        <label for="depart">Lieu de départ</label>
+        <input
+          id="depart"
+          type="text"
+          [(ngModel)]="depart"
+          placeholder="Exemple : Tunis">
+      </div>
+
+      <!-- Destination -->
+      <div class="champ">
+        <label for="destination">Destination</label>
+        <input
+          id="destination"
+          type="text"
+          [(ngModel)]="destination"
+          placeholder="Exemple : Sfax">
+      </div>
+
+      <!-- Date -->
+      <div class="champ">
+        <label for="date">Date du voyage</label>
+        <input
+          id="date"
+          type="date"
+          [(ngModel)]="date">
+      </div>
+
+      <!-- Boutons -->
+      <div class="actions">
+
+        <button
+          class="btn-rechercher"
+          type="button"
+          (click)="rechercher()">
+          <span>⌕</span> Rechercher
+        </button>
+
+        <button
+          class="btn-effacer"
+          type="button"
+          (click)="effacer()">
+          Effacer
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================ CHARGEMENT RECHERCHE ================ -->
+  <p class="information"
+   *ngIf="!afficherTous && chargement">
+  Recherche des trajets en cours...
+</p>
+
+  <p class="message" *ngIf="message">
+    {{ message }}
+  </p>
+
+
+  <!-- ================================================= -->
+  <!--       SECTION 2 : RÉSULTATS RECHERCHE             -->
+  <!-- ================================================= -->
+
+  <section class="resultats" *ngIf="!afficherTous && trajets.length > 0">>
+
+    <div class="section-titre">
+      <h2>Résultats de votre recherche</h2>
+      <span>{{ trajets.length }} trajet(s)</span>
+    </div>
+
+    <div class="grille-covoiturages">
+
+      <div class="carte-covoiturage" *ngFor="let trajet of trajets">
+
+        <div class="carte-entete">
+          <span class="badge-covoiturage">Covoiturage</span>
+          <strong class="prix-covoiturage">
+            {{ trajet.prix }} DT
+          </strong>
+        </div>
+
+        <div class="itineraire-covoiturage">
+
+          <div class="etape">
+            <span class="point-depart"></span>
+            <div>
+              <small>Départ</small>
+              <h3>{{ trajet.villeDepart }}</h3>
+              <p>{{ trajet.adresseDepart }}</p>
+            </div>
+          </div>
+
+          <div class="separateur-itineraire"></div>
+
+          <div class="etape">
+            <span class="point-arrivee"></span>
+            <div>
+              <small>Destination</small>
+              <h3>{{ trajet.destination }}</h3>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="informations-trajet">
+          <p>📅 {{ trajet.dateTrajet }}</p>
+          <p>🕒 {{ trajet.heureDepart }}</p>
+          <p>💺 {{ trajet.placesDisponibles }} places disponibles</p>
+        </div>
+
+        <div class="bas-carte">
+          <span class="statut-trajet">{{ trajet.statut }}</span>
+          
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================================================= -->
+  <!--       SECTION 3 : TOUS LES COVOITURAGES           -->
+  <!-- ================================================= -->
+
+<section class="tous-covoiturages" *ngIf="afficherTous">
+    <!-- Titre et nombre -->
+    <div class="entete-covoiturages">
+
+      <div>
+        <span class="sous-titre">DÉCOUVRIR</span>
+        <h2>Tous les covoiturages</h2>
+        <p>Explorez les trajets proposés par les étudiants.</p>
+      </div>
+
+      <div class="nombre-trajets">
+        <strong>{{ tousLesTrajets.length }}</strong>
+        <span>trajets proposés</span>
+      </div>
+
+    </div>
+
+
+    <!-- Filtre par date -->
+    <div class="barre-filtre">
+
+      <div class="filtre-date">
+        <span>📅</span>
+        <div>
+          <label for="dateFiltre">Filtrer par date</label>
+          <input
+            id="dateFiltre"
+            type="date"
+            [(ngModel)]="dateFiltre">
+        </div>
+      </div>
+
+      <button
+        class="btn-reset"
+        type="button"
+        (click)="effacerFiltreDate()">
+        Réinitialiser
+      </button>
+
+    </div>
+
+
+    <!-- Chargement -->
+    <p class="information" *ngIf="chargementTous">
+      Chargement des covoiturages...
+    </p>
+
+    <!-- Message -->
+   <p class="message"
+   *ngIf="!afficherTous && message">
+  {{ message }}
+</p>
+
+    <!-- Cartes de tous les trajets -->
+    <div
+      class="grille-covoiturages"
+      *ngIf="!chargementTous && trajetsFiltres.length > 0">
+
+      <div
+        class="carte-covoiturage"
+        *ngFor="let trajet of trajetsFiltres">
+
+        <div class="carte-entete">
+          <span class="badge-covoiturage">Covoiturage</span>
+
+          <strong class="prix-covoiturage">
+            {{ trajet.prix }} DT
+          </strong>
+        </div>
+
+        <!-- Itinéraire -->
+        <div class="itineraire-covoiturage">
+
+          <div class="etape">
+            <span class="point-depart"></span>
+            <div>
+              <small>Départ</small>
+              <h3>{{ trajet.villeDepart }}</h3>
+              <p>{{ trajet.adresseDepart }}</p>
+            </div>
+          </div>
+
+          <div class="separateur-itineraire"></div>
+
+          <div class="etape">
+            <span class="point-arrivee"></span>
+            <div>
+              <small>Destination</small>
+              <h3>{{ trajet.destination }}</h3>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Informations -->
+        <div class="informations-trajet">
+
+          <p>📅 {{ trajet.dateTrajet }}</p>
+          <p>🕒 {{ trajet.heureDepart }}</p>
+          <p>💺 {{ trajet.placesDisponibles }} places disponibles</p>
+
+        </div>
+
+        <!-- Statut -->
+        <div class="bas-carte">
+          <span
+            class="statut-trajet"
+            [ngClass]="{
+              'statut-ouvert': trajet.statut === 'OUVERT',
+              'statut-complet': trajet.statut === 'COMPLET',
+              'statut-annule': trajet.statut === 'ANNULE',
+              'statut-termine': trajet.statut === 'TERMINE'
+            }">
+            {{ trajet.statut }}
+          </span>
+        </div>
+<button
+  class="btn-reserver"
+  type="button"
+  [disabled]="trajet.statut !== 'OUVERT' || trajet.placesDisponibles <= 0"
+  (click)="ouvrirReservation(trajet)">
+  Réserver
+</button>
+      </div>
+
+    </div>
+
+
+    <!-- Aucun trajet -->
+    <div
+      class="aucun-trajet"
+      *ngIf="
+        !chargementTous &&
+        tousLesTrajets.length > 0 &&
+        trajetsFiltres.length === 0
+      ">
+
+      <span>🔎</span>
+      <h3>Aucun covoiturage trouvé</h3>
+      <p>Aucun trajet n'est disponible pour cette date.</p>
+
+      <button
+        type="button"
+        (click)="effacerFiltreDate()">
+        Voir tous les trajets
+      </button>
+
+    </div>
+
+    <!-- Aucun trajet enregistré -->
+    <div
+      class="aucun-trajet"
+      *ngIf="!chargementTous && tousLesTrajets.length === 0 && !messageTous">
+
+      <h3>Aucun covoiturage disponible</h3>
+      <p>Soyez le premier à proposer un trajet !</p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================ FOOTER ================ -->
+  <footer>
+    © 2026 ManarRide - Partageons la route !
+  </footer>
+
+</div>

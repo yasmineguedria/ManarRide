@@ -1,0 +1,100 @@
+
+<section class="page-trajets">
+
+  <div class="entete">
+    <p class="sous-titre">ESPACE COVOITUREUR</p>
+    <h2>Mes trajets proposés</h2>
+    <p>Retrouvez et gérez tous les trajets que vous avez publiés.</p>
+  </div>
+
+  <div *ngIf="chargement" class="message">
+    Chargement de vos trajets...
+  </div>
+
+  <div *ngIf="!chargement && message" class="message erreur">
+    {{ message }}
+  </div>
+
+  <div *ngIf="!chargement && !message && trajets.length === 0"
+       class="vide">
+
+    <div class="vide-icone">🚗</div>
+    <h3>Aucun trajet proposé</h3>
+    <p>Vous n'avez pas encore publié de trajet.</p>
+
+    <a routerLink="/proposer-trajet">
+      Proposer un trajet
+    </a>
+
+  </div>
+
+  <div class="liste-trajets"
+       *ngIf="!chargement && trajets.length > 0">
+
+    <div class="trajet-card" *ngFor="let trajet of trajets">
+
+      <div class="card-haut">
+        <span class="badge">Mon trajet</span>
+        <span class="statut">{{ trajet.statut }}</span>
+      </div>
+
+      <div class="itineraire">
+
+        <div class="ville">
+          <span class="point depart"></span>
+          <div>
+            <small>Départ</small>
+            <h3>{{ trajet.villeDepart }}</h3>
+            <p>{{ trajet.adresseDepart }}</p>
+          </div>
+        </div>
+
+        <div class="ligne"></div>
+
+        <div class="ville">
+          <span class="point arrivee"></span>
+          <div>
+            <small>Destination</small>
+            <h3>{{ trajet.destination }}</h3>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="informations">
+
+        <div>
+          <small>Date</small>
+          <strong>{{ trajet.dateTrajet }}</strong>
+        </div>
+
+        <div>
+          <small>Heure</small>
+          <strong>{{ trajet.heureDepart }}</strong>
+        </div>
+
+        <div>
+          <small>Places disponibles</small>
+          <strong>{{ trajet.placesDisponibles }}</strong>
+        </div>
+
+        <div>
+          <small>Prix</small>
+          <strong>{{ trajet.prix }} DT</strong>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button
+          class="btn-supprimer"
+          (click)="supprimerTrajet(trajet.idTrajet)">
+          🗑 Supprimer mon trajet
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

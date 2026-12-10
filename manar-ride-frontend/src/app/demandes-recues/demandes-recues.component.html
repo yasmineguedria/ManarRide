@@ -1,0 +1,124 @@
+
+<div class="page-container">
+
+  <div class="page-header">
+    <h2>Mes demandes reçues</h2>
+    <p>
+      Consultez et gérez les demandes de réservation de vos trajets.
+    </p>
+  </div>
+
+  <div *ngIf="message" class="success-message">
+    {{ message }}
+  </div>
+
+  <div *ngIf="erreur" class="error-message">
+    {{ erreur }}
+  </div>
+
+  <div *ngIf="chargement" class="loading">
+    Chargement des demandes...
+  </div>
+
+  <div *ngIf="!chargement && demandes.length === 0"
+       class="empty-message">
+    <h3>Aucune demande reçue</h3>
+    <p>Les demandes envoyées par les étudiants apparaîtront ici.</p>
+  </div>
+
+  <div class="demandes-list"
+       *ngIf="!chargement && demandes.length > 0">
+
+    <div class="demande-card"
+         *ngFor="let demande of demandes">
+
+      <div class="card-header">
+
+        <h3>
+          Demande de réservation #{{ demande.idReservation }}
+        </h3>
+
+        <span class="statut"
+              [ngClass]="demande.statut?.toLowerCase()">
+          {{ demande.statut }}
+        </span>
+
+      </div>
+
+      <div class="infos">
+
+        <div>
+          <strong>Passager :</strong>
+          {{ demande.etudiant?.prenom }}
+          {{ demande.etudiant?.nom }}
+        </div>
+
+        <div>
+          <strong>Email :</strong>
+          {{ demande.etudiant?.email }}
+        </div>
+
+        <div>
+          <strong>Téléphone :</strong>
+          {{ demande.etudiant?.telephone || 'Non renseigné' }}
+        </div>
+
+        <div>
+          <strong>Départ :</strong>
+          {{ demande.trajet?.villeDepart }}
+        </div>
+
+        <div>
+          <strong>Destination :</strong>
+          {{ demande.trajet?.destination }}
+        </div>
+
+        <div>
+          <strong>Date du trajet :</strong>
+          {{ demande.trajet?.dateTrajet | date:'dd/MM/yyyy' }}
+        </div>
+
+        <div>
+          <strong>Nombre de places :</strong>
+          {{ demande.nombrePlaces }}
+        </div>
+
+        <div>
+          <strong>Prix total :</strong>
+          {{ (demande.trajet?.prix || 0) * demande.nombrePlaces }} DT
+        </div>
+
+      </div>
+
+      <!-- Actions pour accepter ou refuser -->
+      <div class="actions"
+           *ngIf="demande.statut === 'EN_ATTENTE'">
+
+        <button class="btn-accept"
+                (click)="traiterDemande(demande.idReservation, true)">
+          Accepter
+        </button>
+
+        <button class="btn-refuse"
+                (click)="traiterDemande(demande.idReservation, false)">
+          Refuser
+        </button>
+
+      </div>
+
+      <!-- Contacter le passager après acceptation -->
+      <div class="actions"
+           *ngIf="demande.statut === 'ACCEPTEE'">
+
+        <button class="btn-contacter"
+                (click)="contacterPassager(demande)">
+          ✉ Contacter le passager
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

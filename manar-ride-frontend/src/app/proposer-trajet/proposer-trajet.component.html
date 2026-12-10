@@ -1,0 +1,176 @@
+
+<div class="page">
+
+  <nav class="navbar">
+    <a routerLink="/accueil" class="logo">ManarRide</a>
+
+    <a routerLink="/accueil" class="retour">Retour à l'accueil</a>
+  </nav>
+
+  <section class="titre">
+    <p class="sous-titre">PARTAGEZ VOTRE VOITURE</p>
+    <h1>Proposer un trajet</h1>
+    <p>Publiez votre voyage et partagez les frais avec d'autres étudiants.</p>
+  </section>
+
+  <section class="formulaire-container">
+
+    <h2>Informations du trajet</h2>
+    <p class="explication">
+      Remplissez les informations ci-dessous pour proposer votre trajet.
+    </p>
+
+    <form (ngSubmit)="proposer()">
+
+      <!-- Choix du véhicule -->
+      <div class="champ">
+        <label>Choisir votre véhicule</label>
+
+        <select [(ngModel)]="idVehicule" name="vehicule" required>
+          <option [ngValue]="0">Sélectionner un véhicule</option>
+
+          <option
+            *ngFor="let vehicule of vehicules"
+            [ngValue]="vehicule.idVehicule">
+
+            {{ vehicule.marque }} {{ vehicule.modele }}
+            - {{ vehicule.matricule }}
+
+          </option>
+        </select>
+
+        <p *ngIf="vehicules.length === 0" class="petit-message">
+          Vous n'avez pas encore ajouté de véhicule.
+        </p>
+      </div>
+
+      <div class="separation">
+        <h3>Itinéraire</h3>
+      </div>
+
+      <div class="ligne-champs">
+
+        <div class="champ">
+          <label>Ville de départ</label>
+          <input
+            type="text"
+            name="villeDepart"
+            [(ngModel)]="villeDepart"
+            placeholder="Exemple : Tunis"
+            required>
+        </div>
+
+        <div class="champ">
+          <label>Adresse de départ</label>
+          <input
+            type="text"
+            name="adresseDepart"
+            [(ngModel)]="adresseDepart"
+            placeholder="Exemple : Campus universitaire"
+            required>
+        </div>
+
+      </div>
+
+      <div class="champ">
+        <label>Destination</label>
+        <input
+          type="text"
+          name="destination"
+          [(ngModel)]="destination"
+          placeholder="Exemple : Sfax"
+          required>
+      </div>
+
+      <div class="separation">
+        <h3>Date et horaires</h3>
+      </div>
+
+      <div class="ligne-champs">
+
+        <div class="champ">
+          <label>Date du trajet</label>
+          <input
+            type="date"
+            name="dateTrajet"
+            [(ngModel)]="dateTrajet"
+            [min]="dateMin"
+            required>
+        </div>
+
+        <div class="champ">
+          <label>Heure de départ</label>
+          <input
+            type="time"
+            name="heureDepart"
+            [(ngModel)]="heureDepart"
+            required>
+        </div>
+
+      </div>
+
+      <div class="separation">
+        <h3>Places et prix</h3>
+      </div>
+
+      <div class="ligne-champs">
+
+        <div class="champ">
+          <label>Nombre de places proposées</label>
+          <input
+            type="number"
+            name="placesTotales"
+            [(ngModel)]="placesTotales"
+            min="1"
+            required>
+        </div>
+
+        <div class="champ">
+          <label>Prix par place (DT)</label>
+          <input
+            type="number"
+            name="prix"
+            [(ngModel)]="prix"
+            min="0"
+            step="0.5"
+            required>
+        </div>
+
+      </div>
+
+      <div class="champ">
+        <label>Description (facultative)</label>
+        <textarea
+          name="description"
+          [(ngModel)]="description"
+          rows="4"
+          placeholder="Ajoutez des informations utiles sur votre trajet...">
+        </textarea>
+      </div>
+
+      <!-- Messages -->
+      <p *ngIf="message"
+         [class.succes]="succes"
+         [class.erreur]="!succes"
+         class="message">
+        {{ message }}
+      </p>
+
+      <button
+        type="submit"
+        class="btn-proposer"
+        [disabled]="chargement || vehicules.length === 0">
+
+        {{ chargement ? 'Enregistrement...' : 'Publier mon trajet' }}
+
+      </button>
+
+    </form>
+
+  </section>
+
+  <footer>
+    © 2026 ManarRide - Ensemble, partageons la route !
+  </footer>
+
+</div>

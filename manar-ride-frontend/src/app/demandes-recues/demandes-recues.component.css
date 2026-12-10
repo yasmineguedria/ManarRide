@@ -1,0 +1,444 @@
+/* ==========================================================================
+   VARIABLES & PALETTE DOUCE (Blanc, Beige, Doré Clair, Touches Bordeaux)
+   ========================================================================== */
+:host {
+  --blanc-pur: #FFFFFF;
+  --blanc-creme: #FEFCFA;
+  --beige-fond: #F7F3ED;             /* Fond principal beige clair très doux */
+  --beige-bloc: #FBF9F5;             /* Fond des sous-cartes d'informations */
+  --beige-bordure: #EAE2D5;          /* Bordure beige sable */
+
+  --dore-clair: #D4AF37;             /* Doré élégant */
+  --dore-doux: #E6CF8B;              /* Doré clair / champagne */
+  --dore-pale: #FBF6E6;              /* Fond doré très pâle */
+
+  --bordeaux-accent: #7A1C2E;        /* Bordeaux utilisé avec parcimonie */
+  --bordeaux-hover: #5E1220;
+  --bordeaux-voile: rgba(122, 28, 46, 0.06);
+
+  --texte-principal: #2D2624;        /* Brun-charbon doux et lisible */
+  --texte-secondaire: #756B67;       /* Gris beige pour les libellés */
+
+  --vert-doux: #1E6F5C;
+  --vert-fond: #EEF8F5;
+  --vert-bordure: #B7E4D8;
+
+  --ombre-douce: 0 6px 22px rgba(75, 55, 45, 0.05);
+  --ombre-hover: 0 14px 30px rgba(75, 55, 45, 0.09);
+
+  display: block;
+  background-color: var(--beige-fond);
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Poppins', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--texte-principal);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes glisserBas {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apparaitreCarte {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes refletDore {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes rotationDouce {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulsationDoree {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0);
+  }
+}
+
+/* ==========================================================================
+   CONTENEUR PRINCIPAL
+   ========================================================================== */
+.page-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+/* ==========================================================================
+   EN-TÊTE CLAIR (BLANC, BEIGE ET DORÉ CLAIR)
+   ========================================================================== */
+.page-header {
+  background: linear-gradient(135deg, var(--blanc-pur) 0%, var(--blanc-creme) 65%, var(--dore-pale) 100%);
+  padding: 30px 36px;
+  border-radius: 18px;
+  margin-bottom: 32px;
+  border: 1px solid var(--beige-bordure);
+  border-bottom: 3px solid var(--dore-clair);
+  box-shadow: var(--ombre-douce);
+  position: relative;
+  overflow: hidden;
+  animation: glisserBas 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--dore-clair), var(--bordeaux-accent), var(--dore-clair), transparent);
+  background-size: 200% 100%;
+  animation: refletDore 5s linear infinite;
+}
+
+.page-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--bordeaux-accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-header h2::before {
+  content: '✦';
+  color: var(--dore-clair);
+  font-size: 1.35rem;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--texte-secondaire);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   MESSAGES D'INFORMATION
+   ========================================================================== */
+.success-message,
+.error-message {
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--ombre-douce);
+  animation: glisserBas 0.35s ease-out forwards;
+}
+
+.success-message {
+  background-color: var(--vert-fond);
+  color: var(--vert-doux);
+  border: 1px solid var(--vert-bordure);
+  border-left: 4px solid var(--dore-clair);
+}
+
+.error-message {
+  background-color: var(--blanc-pur);
+  color: var(--bordeaux-accent);
+  border: 1px solid var(--beige-bordure);
+  border-left: 4px solid var(--bordeaux-accent);
+}
+
+/* ==========================================================================
+   CHARGEMENT & ÉTAT VIDE
+   ========================================================================== */
+.loading {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--texte-secondaire);
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.loading::before {
+  content: '';
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--beige-bordure);
+  border-top-color: var(--dore-clair);
+  border-right-color: var(--bordeaux-accent);
+  border-radius: 50%;
+  animation: rotationDouce 0.9s linear infinite;
+}
+
+.empty-message {
+  background-color: var(--blanc-pur);
+  border: 1.5px dashed var(--dore-doux);
+  border-radius: 18px;
+  padding: 54px 28px;
+  text-align: center;
+  box-shadow: var(--ombre-douce);
+  animation: apparaitreCarte 0.5s ease-out forwards;
+}
+
+.empty-message h3 {
+  margin: 0 0 8px 0;
+  color: var(--bordeaux-accent);
+  font-size: 1.3rem;
+}
+
+.empty-message p {
+  margin: 0;
+  color: var(--texte-secondaire);
+}
+
+/* ==========================================================================
+   GRILLE & CARTES DE DEMANDES
+   ========================================================================== */
+.demandes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(470px, 1fr));
+  gap: 24px;
+}
+
+.demande-card {
+  background-color: var(--blanc-pur);
+  border-radius: 18px;
+  border: 1px solid var(--beige-bordure);
+  box-shadow: var(--ombre-douce);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+  animation: apparaitreCarte 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.demande-card:nth-child(1) { animation-delay: 0.05s; }
+.demande-card:nth-child(2) { animation-delay: 0.12s; }
+.demande-card:nth-child(3) { animation-delay: 0.19s; }
+.demande-card:nth-child(4) { animation-delay: 0.26s; }
+
+.demande-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ombre-hover);
+  border-color: var(--dore-doux);
+}
+
+/* ==========================================================================
+   EN-TÊTE DE LA CARTE
+   ========================================================================== */
+.card-header {
+  padding: 18px 24px;
+  background: linear-gradient(to right, var(--blanc-pur), var(--beige-fond));
+  border-bottom: 1px solid var(--beige-bordure);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--texte-principal);
+}
+
+/* ==========================================================================
+   BADGES DE STATUT
+   ========================================================================== */
+.statut {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.statut.en_attente {
+  background-color: var(--dore-pale);
+  color: #8C6414;
+  border: 1px solid var(--dore-doux);
+  animation: pulsationDoree 2.6s infinite;
+}
+
+.statut.acceptee,
+.statut.confirmee {
+  background-color: var(--vert-fond);
+  color: var(--vert-doux);
+  border: 1px solid var(--vert-bordure);
+}
+
+.statut.refusee,
+.statut.annulee {
+  background-color: var(--bordeaux-voile);
+  color: var(--bordeaux-accent);
+  border: 1px solid rgba(122, 28, 46, 0.22);
+}
+
+/* ==========================================================================
+   INFORMATIONS
+   ========================================================================== */
+.infos {
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+}
+
+.infos > div {
+  background-color: var(--beige-bloc);
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(234, 226, 213, 0.75);
+  border-left: 3px solid var(--dore-doux);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.92rem;
+  transition: border-left-color 0.25s ease, background-color 0.25s ease;
+}
+
+.demande-card:hover .infos > div {
+  border-left-color: var(--dore-clair);
+  background-color: var(--blanc-creme);
+}
+
+.infos > div strong {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--texte-secondaire);
+  font-weight: 600;
+}
+
+/* Prix total mis en valeur en beige doré */
+.infos > div:last-child {
+  background: linear-gradient(135deg, var(--blanc-creme) 0%, var(--dore-pale) 100%);
+  border-color: var(--dore-doux);
+  border-left: 3px solid var(--dore-clair);
+  font-weight: 700;
+  color: var(--texte-principal);
+}
+
+/* ==========================================================================
+   BOUTONS D'ACTION (DOUX & ÉQUILIBRÉS)
+   ========================================================================== */
+.actions {
+  padding: 16px 24px 22px;
+  background-color: var(--blanc-pur);
+  border-top: 1px solid var(--beige-fond);
+  display: flex;
+  gap: 12px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 11px 18px;
+  border-radius: 11px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Accepter : Blanc & Doré Clair élégant */
+.btn-accept {
+  background: linear-gradient(135deg, var(--dore-pale) 0%, #F4E6BE 100%);
+  color: var(--texte-principal);
+  border: 1.5px solid var(--dore-clair);
+}
+
+.btn-accept:hover {
+  background: linear-gradient(135deg, var(--dore-doux) 0%, var(--dore-clair) 100%);
+  color: var(--blanc-pur);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
+}
+
+/* Refuser : Fond beige/blanc avec bordure et texte bordeaux discret */
+.btn-refuse {
+  background-color: var(--blanc-pur);
+  color: var(--bordeaux-accent);
+  border: 1px solid rgba(122, 28, 46, 0.28);
+}
+
+.btn-refuse:hover {
+  background-color: var(--bordeaux-voile);
+  border-color: var(--bordeaux-accent);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 20px 16px 48px;
+  }
+
+  .page-header {
+    padding: 24px 20px;
+  }
+
+  .page-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .demandes-list {
+    grid-template-columns: 1fr;
+  }
+
+  .infos {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}.btn-contacter {
+  background: #711526;
+  color: #FFFDF9;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-contacter:hover {
+  background: #C7A86A;
+  color: #fff;
+}

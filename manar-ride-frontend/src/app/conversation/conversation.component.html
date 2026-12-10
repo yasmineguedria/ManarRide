@@ -1,0 +1,74 @@
+
+<div class="chat-page">
+
+  <div class="chat-card">
+
+    <div class="chat-header">
+
+      <div class="avatar">
+        <span>✉</span>
+      </div>
+
+      <div class="contact-info">
+        <h2>Messagerie</h2>
+        <p>Votre conversation ManarRide</p>
+      </div>
+
+      <div class="header-icon">♡</div>
+
+    </div>
+
+    <div class="chat-body">
+
+      <div *ngIf="messages.length === 0" class="empty-chat">
+        <div class="empty-chat-icon">✉</div>
+        <h3>Commencez la conversation</h3>
+        <p>Envoyez votre premier message à votre partenaire.</p>
+      </div>
+
+      <div
+        *ngFor="let message of messages"
+        class="message-row"
+        [class.message-mine]="estMonMessage(message)">
+
+        <div
+          class="message-bubble"
+          [class.mine]="estMonMessage(message)">
+
+          <p>{{ message.contenu }}</p>
+
+          <small>
+            {{ message.dateEnvoi | date:'HH:mm' }}
+
+            <span *ngIf="estMonMessage(message) && message.lu">
+              · Lu
+            </span>
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <form class="chat-footer" (ngSubmit)="envoyer()">
+
+      <input
+        type="text"
+        name="nouveauMessage"
+        [(ngModel)]="nouveauMessage"
+        placeholder="Écrivez votre message..."
+        autocomplete="off">
+
+      <button
+        type="submit"
+        [disabled]="!nouveauMessage.trim()">
+
+        <span>➤</span>
+
+      </button>
+
+    </form>
+
+  </div>
+</div>

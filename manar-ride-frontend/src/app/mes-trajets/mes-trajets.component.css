@@ -1,0 +1,193 @@
+
+.page-trajets {
+  min-height: 100vh;
+  padding: 55px 8%;
+  background: #FAF6EF;
+}
+
+.entete {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.sous-titre {
+  color: #C7A86A;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.entete h2 {
+  color: #711526;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.entete > p:last-child {
+  color: #777;
+  font-size: 14px;
+}
+
+.liste-trajets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 25px;
+}
+
+.trajet-card {
+  background: #FFFDF9;
+  border: 1px solid #eee4d5;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(70, 40, 30, 0.05);
+}
+
+.card-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.badge {
+  background: #f5ead8;
+  color: #8b6633;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.statut {
+  color: #711526;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.itineraire {
+  padding: 5px 0 20px;
+}
+
+.ville {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.ville small,
+.informations small {
+  color: #999;
+  font-size: 12px;
+}
+
+.ville h3 {
+  color: #3e3432;
+  font-size: 17px;
+  margin: 5px 0;
+}
+
+.ville p {
+  color: #888;
+  font-size: 12px;
+  margin: 0;
+}
+
+.point {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.depart {
+  background: #C7A86A;
+}
+
+.arrivee {
+  background: #711526;
+}
+
+.ligne {
+  height: 23px;
+  border-left: 1px dashed #C7A86A;
+  margin: 3px 0 3px 5px;
+}
+
+.informations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  border-top: 1px solid #eee7df;
+  padding-top: 20px;
+}
+
+.informations div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.informations strong {
+  color: #4c403d;
+  font-size: 13px;
+}
+
+.actions {
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid #eee7df;
+}
+
+.btn-supprimer {
+  width: 100%;
+  padding: 12px;
+  background: #711526;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-supprimer:hover {
+  background: #941f36;
+}
+
+.message,
+.vide {
+  text-align: center;
+  padding: 45px 20px;
+  color: #777;
+}
+
+.erreur {
+  color: #b42332;
+}
+
+.vide {
+  background: #FFFDF9;
+  border-radius: 16px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.vide-icone {
+  font-size: 40px;
+}
+
+.vide h3 {
+  color: #711526;
+}
+
+.vide a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 20px;
+  background: #711526;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}

@@ -1,0 +1,190 @@
+
+.page-reservation {
+  min-height: 100vh;
+  background: #f8f7f5;
+  color: #333;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+  color: #6b0512;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu a {
+  color: #555;
+  text-decoration: none;
+}
+
+.contenu {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  color: #6b0512;
+  margin-top: 25px;
+}
+
+.description {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.btn-retour {
+  border: none;
+  background: transparent;
+  color: #6b0512;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.carte-trajet,
+.carte-reservation,
+.carte-contact {
+  background: white;
+  padding: 28px;
+  margin: 25px 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.entete strong {
+  color: #6b0512;
+  font-size: 20px;
+}
+
+.badge {
+  background: #f6e8e9;
+  color: #6b0512;
+  padding: 7px 14px;
+  border-radius: 20px;
+}
+
+.carte-trajet h2 {
+  color: #6b0512;
+  margin: 25px 0;
+}
+
+.details p {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.form-reservation {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.form-reservation input {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+}
+
+.montant {
+  margin: 20px 0;
+}
+
+.montant strong {
+  color: #6b0512;
+  font-size: 19px;
+}
+
+.btn-principal {
+  background: #6b0512;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-principal:hover {
+  background: #8a1725;
+}
+
+.attente {
+  color: #b47b13;
+  margin: 15px 0;
+}
+
+.succes {
+  color: #258044;
+  margin: 15px 0;
+}
+
+.erreur {
+  color: #c62828;
+  margin: 15px 0;
+}
+
+.information-paiement {
+  color: #777;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.contact-details {
+  background: #f2f8f2;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.contact-details p {
+  margin: 12px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: white;
+  color: #777;
+  margin-top: 60px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .menu {
+    gap: 12px;
+  }
+
+  .entete {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+}
